@@ -1,6 +1,7 @@
 /*
- * theme.css — Class 230 Light & Practical Design System
- * Clean, high-contrast, modern utility-first UI
+ * theme.css — 高二智班務系統共用設計系統 (Global Design Tokens & Shared UI)
+ * 更改網站風格（配色、字體、圓角、陰影）請直接修改下方 :root 變數。
+ * 各頁面版面樣式位於 css/ 資料夾。
  */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
@@ -10,35 +11,57 @@
     --bg-canvas: #f5f7fa;
     --bg-surface: #ffffff;
     --bg-subtle: #f1f5f9;
+    --bg-muted: #e2e8f0;
     --bg-hover: #f8fafc;
+    --bg-nav: rgba(255, 255, 255, 0.96);
 
     /* Text (High Contrast) */
     --text-primary: #111827;
     --text-secondary: #4b5563;
     --text-muted: #6b7280;
+    --text-placeholder: #9ca3af;
+    --text-on-primary: #ffffff;
 
     /* Borders */
     --border-subtle: #e5e7eb;
     --border-strong: #d1d5db;
+    --border-hover: #9ca3af;
 
     /* Brand & Semantic Accents */
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
     --primary-soft: #eff6ff;
     --primary-soft-border: #bfdbfe;
+    --primary-ring: rgba(37, 99, 235, 0.15);
 
     --amber: #d97706;
     --amber-soft: #fef3c7;
+    --amber-border: #fde68a;
     --amber-text: #92400e;
 
     --emerald: #059669;
     --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
     --emerald-text: #065f46;
 
     --danger: #dc2626;
     --danger-hover: #b91c1c;
     --danger-soft: #fef2f2;
     --danger-border: #fecaca;
+
+    /* Outgoing Chat Bubble Colors (on --primary background) */
+    --bubble-out-link: #dbeafe;
+    --bubble-out-quote-bg: rgba(255, 255, 255, 0.18);
+    --bubble-out-quote-text: #eff6ff;
+    --bubble-out-subject: #fef3c7;
+    --bubble-out-divider: rgba(255, 255, 255, 0.25);
+
+    /* Scrollbar & Backdrop */
+    --scrollbar-thumb: #cbd5e1;
+    --scrollbar-thumb-hover: #94a3b8;
+    --overlay-bg: rgba(15, 23, 42, 0.45);
+    --toast-bg: #111827;
+    --toast-text: #ffffff;
 
     /* Typography */
     --font-sans: 'Inter', 'Noto Sans TC', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -90,11 +113,11 @@ a:hover {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: var(--scrollbar-thumb);
     border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+    background: var(--scrollbar-thumb-hover);
 }
 
 /* Brand Identity */
@@ -104,7 +127,7 @@ a:hover {
     border-radius: 8px;
     object-fit: cover;
     border: 1px solid var(--border-subtle);
-    background: #fff;
+    background: var(--bg-surface);
 }
 
 .brand-wordmark {
@@ -124,7 +147,7 @@ a:hover {
     min-height: 46px;
     padding: 11px 22px;
     background-color: var(--primary);
-    color: #ffffff;
+    color: var(--text-on-primary);
     border: 1px solid var(--primary);
     border-radius: var(--radius-md);
     font-family: var(--font-sans);
@@ -140,7 +163,7 @@ a:hover {
 .btn-primary:hover:not(:disabled) {
     background-color: var(--primary-hover);
     border-color: var(--primary-hover);
-    color: #ffffff;
+    color: var(--text-on-primary);
     text-decoration: none;
     box-shadow: var(--shadow-sm);
     transform: translateY(-1px);
@@ -186,7 +209,7 @@ a:hover {
 
 .btn-secondary:hover:not(:disabled) {
     background-color: var(--bg-hover);
-    border-color: #9ca3af;
+    border-color: var(--border-hover);
     color: var(--text-primary);
     text-decoration: none;
 }
@@ -245,7 +268,7 @@ a:hover {
 .btn-danger:hover:not(:disabled) {
     background: var(--danger);
     border-color: var(--danger);
-    color: #ffffff;
+    color: var(--text-on-primary);
 }
 
 /* Section Label */
@@ -278,14 +301,14 @@ a:hover {
 
 .field-input::placeholder,
 .field-textarea::placeholder {
-    color: #9ca3af;
+    color: var(--text-placeholder);
 }
 
 .field-input:focus,
 .field-textarea:focus,
 .field-select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px var(--primary-ring);
 }
 
 .field-input:disabled,
@@ -308,7 +331,7 @@ a:hover {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.45);
+    background: var(--overlay-bg);
     backdrop-filter: blur(3px);
     display: flex;
     align-items: center;
@@ -396,8 +419,8 @@ a:hover {
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(14px);
-    background: #111827;
-    color: #ffffff;
+    background: var(--toast-bg);
+    color: var(--toast-text);
     padding: 11px 20px;
     border-radius: var(--radius-pill);
     font-size: 14px;
