@@ -4,257 +4,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>新增班級公告 - 高二智班務系統</title>
+    <title>新增班級公告 · 高二智班務系統</title>
     <link rel="icon" type="image/png" href="logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link rel="stylesheet" href="theme.css">
     <style>
-        :root {
-            --primary-color: #3498db;
-            --primary-hover: #2980b9;
-            --dark-color: #2c3e50;
-            --light-bg: #f8f9fa;
-            --border-color: #e0e0e0;
-            --orange-color: #e67e22;
-            --success-color: #2ecc71;
-            --danger-color: #e74c3c;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Noto Sans TC', sans-serif;
-        }
-
         body {
-            background-color: var(--light-bg);
-            color: #333;
             min-height: 100vh;
+            background: var(--bg-canvas);
+            padding: 36px 20px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
         }
 
         .container {
             width: 100%;
-            max-width: 600px;
-            background: #ffffff;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            padding: 35px 30px;
+            max-width: 620px;
+            padding: 32px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
         }
 
         .header {
-            text-align: center;
-            margin-bottom: 25px;
-            border-bottom: 1px dashed var(--border-color);
-            padding-bottom: 20px;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         .header h1 {
             font-size: 24px;
-            color: var(--dark-color);
+            font-weight: 700;
+            color: var(--text-primary);
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
-            margin-bottom: 10px;
         }
 
         .identity-status {
-            font-size: 14px;
-            color: #666;
-            background-color: #f1f5f9;
-            padding: 6px 16px;
-            border-radius: 20px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-subtle);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-top: 8px;
         }
 
         .identity-status.verified {
-            background-color: #e8f8f0;
-            color: var(--success-color);
+            background: var(--emerald-soft);
+            color: var(--emerald-text);
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .form-group label {
             display: block;
             font-size: 14px;
-            font-weight: 500;
-            color: var(--dark-color);
-            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 7px;
         }
 
-        .form-control {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 14px;
-            outline: none;
-            transition: all 0.2s ease;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
-        }
-
-        textarea.form-control {
+        .field-textarea {
+            min-height: 150px;
             resize: vertical;
-            min-height: 140px;
             line-height: 1.6;
         }
 
-        /* 驗證碼區塊 */
         .captcha-wrapper {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             align-items: center;
         }
 
         .captcha-canvas {
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
             cursor: pointer;
-            background: #fdfdfd;
-            height: 42px;
+            height: 44px;
+            flex-shrink: 0;
         }
 
         .btn-refresh {
-            background: none;
-            border: none;
-            color: #777;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 16px;
-            padding: 5px;
-            transition: color 0.2s;
+            transition: all 0.15s ease;
         }
 
         .btn-refresh:hover {
-            color: var(--primary-color);
+            background: var(--border-subtle);
+            color: var(--text-primary);
         }
 
-        /* 按鈕群組 */
-        .btn-group {
+        .btn-row {
             display: flex;
             gap: 12px;
-            margin-top: 25px;
+            margin-top: 24px;
         }
 
-        .btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+        .warn-note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--amber-text);
+            text-align: center;
+            background: var(--amber-soft);
+            padding: 8px 12px;
+            border-radius: 8px;
         }
 
-        .btn-primary {
-            background-color: var(--orange-color);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #d35400;
-        }
-
-        .btn-secondary {
-            background-color: #ecf0f1;
-            color: var(--dark-color);
-            text-decoration: none;
-        }
-
-        .btn-secondary:hover {
-            background-color: #bdc3c7;
-        }
-
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        /* 提示訊息 */
         .alert {
-            padding: 12px 15px;
-            border-radius: 6px;
+            padding: 12px 16px;
+            border-radius: 10px;
             font-size: 14px;
-            margin-bottom: 20px;
+            font-weight: 500;
+            margin-bottom: 18px;
             display: none;
+            border: 1px solid transparent;
         }
 
         .alert-danger {
-            background-color: #fde8e8;
-            color: var(--danger-color);
-            border: 1px solid #f8b4b4;
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: var(--danger-border);
         }
 
         .alert-success {
-            background-color: #def7ec;
-            color: var(--success-color);
-            border: 1px solid #84e1bc;
+            background: var(--emerald-soft);
+            color: var(--emerald-text);
+            border-color: #a7f3d0;
         }
     </style>
 </head>
 
 <body>
-
     <div class="container">
         <div class="header">
-            <h1><i class="fa-solid fa-bullhorn" style="color: var(--orange-color);"></i> 新增班級公告</h1>
-            <div class="identity-status" id="identityStatus">
-                <i class="fa-solid fa-spinner fa-spin"></i> 取得身份中...
+            <div>
+                <h1><i class="fa-solid fa-bullhorn" style="color:var(--primary);"></i> 新增班級公告</h1>
+                <div class="identity-status" id="identityStatus">
+                    <i class="fa-solid fa-spinner fa-spin"></i> 取得身份中...
+                </div>
             </div>
+            <a href="index.html" class="btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回首頁</a>
         </div>
 
         <div id="alertBox" class="alert"></div>
 
         <form id="announcementForm" onsubmit="event.preventDefault(); submitAnnouncement();">
             <div class="form-group">
-                <label for="titleInput"><i class="fa-solid fa-heading"></i> 公告標題</label>
-                <input type="text" id="titleInput" class="form-control" placeholder="請輸入簡明扼要的標題" required>
+                <label for="titleInput">公告標題</label>
+                <input type="text" id="titleInput" class="field-input" placeholder="請輸入簡明扼要的標題" required>
             </div>
 
             <div class="form-group">
-                <label for="contentInput"><i class="fa-solid fa-align-left"></i> 公告內容</label>
-                <textarea id="contentInput" class="form-control" placeholder="請詳細說明公告事宜..." required></textarea>
+                <label for="contentInput">公告內容</label>
+                <textarea id="contentInput" class="field-textarea" placeholder="請詳細說明公告事宜..." required></textarea>
             </div>
 
             <div class="form-group">
-                <label for="captchaInput"><i class="fa-solid fa-shield-halved"></i> 安全驗證碼</label>
+                <label for="captchaInput">安全驗證碼</label>
                 <div class="captcha-wrapper">
-                    <input type="text" id="captchaInput" class="form-control" placeholder="輸入右側驗證碼" maxlength="4" required style="flex: 1;">
-                    <canvas id="captchaCanvas" class="captcha-canvas" width="100" height="42" onclick="generateCaptcha()" title="點擊重新產生驗證碼"></canvas>
+                    <input type="text" id="captchaInput" class="field-input" placeholder="輸入右側驗證碼" maxlength="4" required style="flex:1;">
+                    <canvas id="captchaCanvas" class="captcha-canvas" width="108" height="44" onclick="generateCaptcha()" title="點擊重新產生驗證碼"></canvas>
                     <button type="button" class="btn-refresh" onclick="generateCaptcha()" title="重新產生驗證碼">
                         <i class="fa-solid fa-rotate-right"></i>
                     </button>
                 </div>
             </div>
 
-            <div class="btn-group">
-                <a href="index.html" class="btn btn-secondary">
-                    <i class="fa-solid fa-arrow-left"></i> 返回首頁
-                </a>
-                <button type="submit" id="submitBtn" class="btn btn-primary">
+            <div class="btn-row">
+                <a href="index.html" class="btn-secondary" style="flex:1;">取消</a>
+                <button type="submit" id="submitBtn" class="btn-primary" style="flex:2;">
                     <i class="fa-solid fa-paper-plane"></i> 發布公告
                 </button>
-                <p style="color: red;">公告發布後 不能由您撤回 請審慎發佈</p>
             </div>
+            <p class="warn-note"><i class="fa-solid fa-circle-info"></i> 公告發布後無法自行撤回，請確認內容後再送出。</p>
         </form>
     </div>
 
@@ -264,46 +206,38 @@
         let currentUser = null;
         let generatedCaptcha = "";
 
-        // 頁面載入與身份確認
         window.onload = async function () {
             generateCaptcha();
 
-            // 1. 登入檢查 (需要 AuthGuard 模組支援)
             if (typeof AuthGuard !== "undefined") {
                 const session = await AuthGuard.requireSession("login.html");
                 if (!session) return;
-                
                 currentUser = {
                     username: session.username,
                     nickname: session.nickname || session.username,
                     role: session.role || "student"
                 };
             } else {
-                // 備用示範身分 (若未引入 AuthGuard 時)
                 currentUser = { username: "guest", nickname: "幹部/老師", role: "admin" };
             }
 
-            // 更新身分顯示狀態
             const statusEl = document.getElementById("identityStatus");
             statusEl.classList.add("verified");
             statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> 發布者：${currentUser.nickname}`;
 
-            // 2. 讀取 API 設定檔 (與 index.html 保持一致)
             try {
                 const res = await fetch('api.json');
                 const config = await res.json();
                 backendUrl = config.GAS_WEB_APP_URL || config.API_URL;
             } catch (err) {
-                console.warn("未檢測到 api.json 或讀取失敗，預設連接本地 Python Flask API");
-                backendUrl = "http://localhost:5000/"; // 對應 app.py 端點
+                backendUrl = "http://localhost:5000/";
             }
         };
 
-        // 畫布產生 Canvas 圖形驗證碼
         function generateCaptcha() {
             const canvas = document.getElementById('captchaCanvas');
             const ctx = canvas.getContext('2d');
-            const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // 排除易混淆字元
+            const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
             generatedCaptcha = "";
 
             for (let i = 0; i < 4; i++) {
@@ -314,28 +248,25 @@
             ctx.fillStyle = "#f1f5f9";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // 隨機干擾線
             for (let i = 0; i < 3; i++) {
-                ctx.strokeStyle = `rgba(52, 152, 219, ${Math.random() * 0.4 + 0.2})`;
+                ctx.strokeStyle = "rgba(37, 99, 235, 0.35)";
                 ctx.beginPath();
                 ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
                 ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
                 ctx.stroke();
             }
 
-            // 繪製扭曲文字
-            ctx.font = "bold 20px 'Noto Sans TC', sans-serif";
-            ctx.fillStyle = "#2c3e50";
+            ctx.font = "700 20px Inter, sans-serif";
+            ctx.fillStyle = "#111827";
             for (let i = 0; i < generatedCaptcha.length; i++) {
                 ctx.save();
-                ctx.translate(18 + i * 20, 28);
-                ctx.rotate((Math.random() - 0.5) * 0.4);
+                ctx.translate(18 + i * 22, 29);
+                ctx.rotate((Math.random() - 0.5) * 0.3);
                 ctx.fillText(generatedCaptcha[i], 0, 0);
                 ctx.restore();
             }
         }
 
-        // 訊息提示彈窗
         function showAlert(msg, isSuccess = false) {
             const alertBox = document.getElementById("alertBox");
             alertBox.className = `alert ${isSuccess ? 'alert-success' : 'alert-danger'}`;
@@ -343,19 +274,13 @@
             alertBox.style.display = "block";
         }
 
-        // 提交表單主流程
         async function submitAnnouncement() {
             const title = document.getElementById("titleInput").value.trim();
             const content = document.getElementById("contentInput").value.trim();
             const captchaInput = document.getElementById("captchaInput").value.trim().toUpperCase();
             const submitBtn = document.getElementById("submitBtn");
 
-            // 1. 欄位驗證
-            if (!title || !content) {
-                showAlert("請填寫完整的標題與內容！");
-                return;
-            }
-
+            if (!title || !content) { showAlert("請填寫完整的標題與內容！"); return; }
             if (captchaInput !== generatedCaptcha) {
                 showAlert("圖形驗證碼輸入錯誤，請重新輸入！");
                 generateCaptcha();
@@ -363,46 +288,37 @@
                 return;
             }
 
-            // 2. 準備發送 Payload (搭配 app.py adminSaveItem 或專屬新增邏輯)
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 發布中...`;
 
-            // 當前日期格式 (YYYY/MM/DD)
             const today = new Date();
             const dateStr = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
-
-            const payload = {
-                action: "adminSaveItem",
-                table: "announcements",
-                data: {
-                    date: dateStr,
-                    author: currentUser ? currentUser.nickname : "班幹部",
-                    title: title,
-                    content: content
-                }
-            };
 
             try {
                 const response = await fetch(backendUrl, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({
+                        action: "adminSaveItem",
+                        table: "announcements",
+                        data: {
+                            date: dateStr,
+                            author: currentUser ? currentUser.nickname : "班幹部",
+                            title,
+                            content
+                        }
+                    })
                 });
-
                 const result = await response.json();
-
                 if (result.status === "success") {
-                    showAlert("公告新增成功！即將為您跳轉回到班務首頁...", true);
-                    setTimeout(() => {
-                        window.location.href = "index.html";
-                    }, 1500);
+                    showAlert("公告新增成功！即將跳轉回班務首頁...", true);
+                    setTimeout(() => { window.location.href = "index.html"; }, 1400);
                 } else {
                     showAlert(`發布失敗：${result.message || '伺服器發生錯誤'}`);
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> 發布公告`;
                 }
             } catch (err) {
-                console.error(err);
                 showAlert("連線伺服器失敗，請檢查網路狀態或後端服務是否運作。");
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> 發布公告`;

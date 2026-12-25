@@ -1,252 +1,249 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>115-1 高二智 成績查詢系統</title>
     <link rel="icon" type="png" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="theme.css">
     <style>
         body {
-            background-color: rgb(207, 205, 205);
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
+            min-height: 100vh;
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            padding: 28px 20px 60px;
+        }
+
+        .page-wrap {
+            max-width: 1040px;
+            margin: 0 auto;
         }
 
         header {
-            margin-bottom: 15px;
-            text-align: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-xs);
         }
 
         header h1 {
-            text-align: center;
-            margin: 10px 0;
-        }
-
-        header img {
-            height: 28px;
-            border-radius: 5px;
-            vertical-align: middle;
-        }
-
-        header a {
-            text-decoration: none;
-            color: white;
-            background-color: black;
-            border-radius: 5px;
-            padding: 5px 10px;
-            display: inline-block;
-            margin-top: 5px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         main {
             display: flex;
             justify-content: center;
-            align-items: flex-start;
-            min-height: 60vh;
         }
 
-        main div.card {
-            padding: 20px;
-            margin: 5px;
-            background-color: white;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        .card {
             width: 100%;
-            max-width: 950px;
+            max-width: 1040px;
+            padding: 28px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .login, .firstlogin, .findpassword {
+            max-width: 440px;
+            margin: 0 auto;
         }
 
         .login, .firstlogin, .findpassword, .sysm {
             display: none;
         }
 
-        input[type="text"], input[type="password"], input[type="email"], select {
-            width: 100%;
-            padding: 8px;
-            margin: 5px 0 15px 0;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 4px;
+        .card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
         }
 
-        input[type="submit"], button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 8px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
+        .card p.label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 14px 0 6px;
         }
 
-        input[type="submit"]:hover, button:hover {
-            background-color: #45a049;
-        }
-
-        input[type="submit"]:disabled, button:disabled {
-            background-color: #95a5a6;
-            cursor: not-allowed;
-        }
-
-        .login a {
-            float: right;
-            margin-top: 10px;
-            color: #666;
-            text-decoration: none;
-        }
-
-        .sysm button {
-            background-color: #f44336;
-            margin-left: 10px;
+        .sysm-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .score-container {
-            margin-top: 20px;
-            padding: 10px;
-            background-color: #f9f9f9;
-            border-radius: 4px;
+            margin-top: 22px;
             overflow-x: auto;
+        }
+
+        h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 24px 0 12px;
+            padding-left: 10px;
+            border-left: 4px solid var(--primary);
         }
 
         table {
             border-collapse: collapse;
             width: 100%;
             text-align: center;
-            margin-bottom: 25px;
-            background: #fff;
+            margin-bottom: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
         }
 
         th, td {
-            border: 1px solid #ddd;
-            padding: 10px 8px;
+            border: 1px solid var(--border-subtle);
+            padding: 11px 10px;
+            font-size: 14px;
         }
 
         th {
-            background-color: #f2f2f2;
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            font-weight: 700;
         }
 
         /* 學生個人單科落點級距高光 */
         .student-placement-cell {
-            background-color: #ffeb3b !important; 
-            font-weight: bold;
-            color: #d32f2f; 
-            border: 2px solid #fbc02d !important;
+            background: var(--amber-soft) !important;
+            color: var(--amber-text) !important;
+            font-weight: 700 !important;
+            border: 2px solid var(--amber) !important;
         }
 
-        /* 班平均列專用樣式 */
-        .class-average-row {
-            background-color: #e8f5e9;
-            font-weight: bold;
-            color: #2e7d32;
+        /* 班平均列 */
+        .class-average-row td {
+            background: var(--emerald-soft);
+            color: var(--emerald-text);
+            font-weight: 700;
         }
 
         .legend-box {
             display: inline-block;
             width: 14px;
             height: 14px;
-            background-color: #ffeb3b;
-            border: 1px solid #fbc02d;
+            background: var(--amber-soft);
+            border: 2px solid var(--amber);
             vertical-align: middle;
-            margin-right: 5px;
-        }
-
-        h3 {
-            border-left: 4px solid #4CAF50;
-            padding-left: 8px;
-            margin-top: 20px;
+            margin-right: 6px;
+            border-radius: 3px;
         }
 
         footer {
             text-align: center;
-            margin-top: 30px;
-            font-size: 14px;
-        }
-
-        footer a {
-            text-decoration: underline;
-            color: black;
+            margin-top: 32px;
+            font-size: 13px;
+            color: var(--text-muted);
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <img src="logo.png" alt="">
-        <h1>115-1 高二智 成績查詢系統</h1>
-        <a href="index.html">⌫ 返回系統</a>
-    </header>
+    <div class="page-wrap">
+        <header>
+            <h1><img src="logo.png" alt="Logo" class="brand-logo-img" onerror="this.style.display='none';"> 115-1 高二智 成績查詢系統</h1>
+            <a href="index.html" class="btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回系統</a>
+        </header>
 
-    <main>
-        <div class="login card">
-            <h2>家長登入</h2>
-            <form id="loginForm">
-                <p>學號</p>
-                <input type="text" placeholder="4930xx" required>
-                <p>密碼</p>
-                <input type="password" placeholder="password" required>
-                <br><br>
-                <input type="submit" value="送出">
-                <a href="#" id="toForgotPassword">忘記密碼</a>
-            </form>
-        </div>
-
-        <div class="firstlogin card">
-            <h2><span id="passTitle">首次登入</span> 更改密碼</h2>
-            <p>為保證帳戶安全 請更改密碼</p>
-            <form id="changePasswordForm">
-                <p>新密碼</p>
-                <input type="password" placeholder="password" required>
-                <p>確認密碼</p>
-                <input type="password" placeholder="password" required>
-                <p>綁定電子郵件</p>
-                <input type="email" placeholder="example@mail.com">
-                <br><br>
-                <input type="submit" value="更改">
-            </form>
-        </div>
-
-        <div class="findpassword card">
-            <h2>忘記密碼</h2>
-            <form id="sendEmailForm">
-                <p>請輸入學號</p>
-                <input type="text" placeholder="4930xx" required>
-                <input type="submit" value="發送驗證信至信箱">
-            </form>
-            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
-            <form id="verifyCodeForm">
-                <p>輸入驗證碼</p>
-                <input type="text" placeholder="xxxx" required>
-                <input type="submit" value="驗證">
-            </form>
-            <br>
-            <a href="#" id="backToLogin" style="color: #666; text-decoration: none;">← 返回登入</a>
-        </div>
-
-        <div class="sysm card">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <p>目前身份：<span id="currentIdentity" style="font-weight: bold;">等待中...</span></p>
-                <button id="logoutBtn">登出</button>
+        <main>
+            <div class="login card">
+                <h2>家長登入</h2>
+                <form id="loginForm">
+                    <p class="label">學號</p>
+                    <input type="text" class="field-input" placeholder="4930xx" required>
+                    <p class="label">密碼</p>
+                    <input type="password" class="field-input" placeholder="password" required>
+                    <div style="margin-top:20px; display:flex; flex-direction:column; gap:12px;">
+                        <input type="submit" value="登入查詢" class="btn-primary" style="width:100%;">
+                        <a href="#" id="toForgotPassword" style="text-align:center; font-size:14px;">忘記密碼？</a>
+                    </div>
+                </form>
             </div>
-            <p>
-                欲查詢之項目：
-                <select id="subjectSelect">
-                    <option value="">請選擇</option>
-                </select>
-            </p>
-            <div class="score-container" id="scoreDisplay">
-                <p>等待中...</p>
-            </div>
-        </div>
-    </main>
 
-    <footer>
-        <p>本系統由許元洧維護 若有問題請<a href="問題通報.html">通報</a></p>
-    </footer>
+            <div class="firstlogin card">
+                <h2><span id="passTitle">首次登入</span> 更改密碼</h2>
+                <p style="font-size:14px; color:var(--text-secondary); margin-bottom:12px;">為保證帳戶安全，請更改密碼。</p>
+                <form id="changePasswordForm">
+                    <p class="label">新密碼</p>
+                    <input type="password" class="field-input" placeholder="password" required>
+                    <p class="label">確認密碼</p>
+                    <input type="password" class="field-input" placeholder="password" required>
+                    <p class="label">綁定電子郵件</p>
+                    <input type="email" class="field-input" placeholder="example@mail.com">
+                    <input type="submit" value="更改密碼" class="btn-primary" style="width:100%; margin-top:20px;">
+                </form>
+            </div>
+
+            <div class="findpassword card">
+                <h2>忘記密碼</h2>
+                <form id="sendEmailForm">
+                    <p class="label">請輸入學號</p>
+                    <input type="text" class="field-input" placeholder="4930xx" required>
+                    <input type="submit" value="發送驗證信至信箱" class="btn-primary" style="width:100%; margin-top:12px;">
+                </form>
+                <hr style="margin:24px 0; border:0; border-top:1px solid var(--border-subtle);">
+                <form id="verifyCodeForm">
+                    <p class="label">輸入驗證碼</p>
+                    <input type="text" class="field-input" placeholder="xxxx" required>
+                    <input type="submit" value="驗證" class="btn-secondary" style="width:100%; margin-top:12px;">
+                </form>
+                <div style="margin-top:18px; text-align:center;">
+                    <a href="#" id="backToLogin" style="font-size:14px;">← 返回登入</a>
+                </div>
+            </div>
+
+            <div class="sysm card">
+                <div class="sysm-topbar">
+                    <div style="font-size:15px; color:var(--text-secondary);">
+                        目前身份：<strong id="currentIdentity" style="color:var(--text-primary);">等待中...</strong>
+                    </div>
+                    <button id="logoutBtn" class="btn-danger">登出</button>
+                </div>
+                <div>
+                    <p class="label" style="margin-top:0;">欲查詢之項目</p>
+                    <select id="subjectSelect" class="field-select" style="max-width:340px;">
+                        <option value="">請選擇</option>
+                    </select>
+                </div>
+                <div class="score-container" id="scoreDisplay">
+                    <p style="color:var(--text-muted);">請從上方選擇欲查詢的評量項目。</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>本系統由許元洧維護 · 若有問題請 <a href="問題回報.html">提交回報</a></p>
+        </footer>
+    </div>
 
     <script src="auth.js"></script>
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzRK31k20n3UNzzkU2s1a5ZsN_s1dhOiJZ5lfh62Y2-iI5yfSbw8MOKGaEtcrg7A9HiOA/exec"; // ⚠️ 請務必替換成你的最新 GAS 部署網址
+        const API_URL = "https://script.google.com/macros/s/AKfycbzRK31k20n3UNzzkU2s1a5ZsN_s1dhOiJZ5lfh62Y2-iI5yfSbw8MOKGaEtcrg7A9HiOA/exec";
 
         const viewLogin = document.querySelector('.login');
         const viewFirstLogin = document.querySelector('.firstlogin');
@@ -322,119 +319,87 @@
             if (!authSession) return;
             const username = authSession.username;
             if (!subject) {
-                divScoreDisplay.innerHTML = '<p>等待中...</p>';
+                divScoreDisplay.innerHTML = '<p style="color:var(--text-muted);">請從上方選擇欲查詢的評量項目。</p>';
                 return;
             }
-            divScoreDisplay.innerHTML = '<p>數據分析中，請稍候...</p>';
+            divScoreDisplay.innerHTML = '<p style="color:var(--text-secondary);">數據分析中，請稍候...</p>';
 
             fetch(API_URL, {
                 method: 'POST',
-                body: JSON.stringify({ action: 'getFullSheet', username: username, subject: subject })
+                body: JSON.stringify({ action: 'getFullSheet', username, subject })
             })
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    if (data.nickname) {
-                        txtIdentity.textContent = `${data.nickname} (${username})`;
-                    }
-                    
+                    if (data.nickname) txtIdentity.textContent = `${data.nickname} (${username})`;
+
                     const personalScore = data.scores;
                     const originalKeys = Object.keys(personalScore);
-                    
                     const frontKeys = [];
                     if (originalKeys.includes("帳號")) frontKeys.push("帳號");
                     if (originalKeys.includes("姓名")) frontKeys.push("姓名");
                     if (originalKeys.includes("座號")) frontKeys.push("座號");
-                    const backKeys = originalKeys.filter(k => !frontKeys.includes(k));
-                    const orderedKeys = [...frontKeys, ...backKeys];
+                    const orderedKeys = [...frontKeys, ...originalKeys.filter(k => !frontKeys.includes(k))];
 
-                    let pTableHtml = '<h3>個人成績查詢結果</h3>';
-                    pTableHtml += '<table><thead><tr>';
-                    orderedKeys.forEach(key => {
-                        pTableHtml += `<th>${key === '帳號' ? '學號' : key}</th>`;
-                    });
+                    let pTableHtml = '<h3>個人成績查詢結果</h3><table><thead><tr>';
+                    orderedKeys.forEach(key => { pTableHtml += `<th>${key === '帳號' ? '學號' : key}</th>`; });
                     pTableHtml += '</tr></thead><tbody><tr>';
-                    
                     orderedKeys.forEach(key => {
                         let val = personalScore[key];
-                        if (val === "#DIV/0!") {
-                            val = "-";
-                        } else if (key === "平均" && !isNaN(parseFloat(val))) {
-                            val = parseFloat(val).toFixed(2);
-                        }
+                        if (val === "#DIV/0!") val = "-";
+                        else if (key === "平均" && !isNaN(parseFloat(val))) val = parseFloat(val).toFixed(2);
                         pTableHtml += `<td>${val}</td>`;
                     });
                     pTableHtml += '</tr></tbody></table>';
 
-                    const rawScaleHeaders = data.scales.headers; 
+                    const rawScaleHeaders = data.scales.headers;
                     const validScaleHeaders = rawScaleHeaders.filter(h => h !== "名次" && h !== "備註");
 
                     let scaleHtml = '<h3>班級總體級距分布與落點</h3>';
-                    scaleHtml += '<p style="font-size:13px; color:#666;"><span class="legend-box"></span> 黃色區塊為孩子在各評量單科與最終平均的班級級距坐落點。</p>';
+                    scaleHtml += '<p style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;"><span class="legend-box"></span>琥珀色區塊為孩子在各評量單科與最終平均的班級級距落點。</p>';
                     scaleHtml += '<table><thead><tr><th>級距名稱</th>';
-                    
-                    validScaleHeaders.forEach(sh => {
-                        scaleHtml += `<th>${sh}</th>`;
-                    });
+                    validScaleHeaders.forEach(sh => { scaleHtml += `<th>${sh}</th>`; });
                     scaleHtml += '</tr></thead><tbody>';
 
                     data.scales.rows.forEach(row => {
                         const low = parseFloat(row.low);
                         const high = parseFloat(row.high);
-
-                        scaleHtml += '<tr>';
-                        scaleHtml += `<td style="font-weight:bold; background-color:#f9f9f9;">${row.name}</td>`;
-
+                        scaleHtml += `<tr><td style="font-weight:600; background:var(--bg-subtle);">${row.name}</td>`;
                         validScaleHeaders.forEach(sh => {
                             const originalIdx = rawScaleHeaders.indexOf(sh);
                             const count = row.counts[originalIdx] !== undefined ? row.counts[originalIdx] : 0;
-                            
-                            let studentColumnScore = parseFloat(personalScore[sh]);
-                            let isPlacementMatch = false;
-
+                            const studentColumnScore = parseFloat(personalScore[sh]);
+                            let match = false;
                             if (!isNaN(studentColumnScore)) {
-                                if (row.name === "100 滿分" && studentColumnScore === 100) {
-                                    isPlacementMatch = true;
-                                } else if (row.name === "59分以下" && studentColumnScore < 60) {
-                                    isPlacementMatch = true;
-                                } else if (row.name !== "100 滿分" && row.name !== "59分以下" && studentColumnScore >= low && studentColumnScore < high) {
-                                    isPlacementMatch = true;
-                                }
+                                if (row.name === "100 滿分" && studentColumnScore === 100) match = true;
+                                else if (row.name === "59分以下" && studentColumnScore < 60) match = true;
+                                else if (row.name !== "100 滿分" && row.name !== "59分以下" && studentColumnScore >= low && studentColumnScore < high) match = true;
                             }
-
-                            const cellClass = isPlacementMatch ? 'class="student-placement-cell"' : '';
-                            scaleHtml += `<td ${cellClass}>${count}</td>`;
+                            scaleHtml += `<td class="${match ? 'student-placement-cell' : ''}">${count}</td>`;
                         });
                         scaleHtml += '</tr>';
                     });
 
                     if (data.classAverages) {
-                        scaleHtml += '<tr class="class-average-row">';
-                        scaleHtml += '<td>班級單科平均</td>';
-                        
+                        scaleHtml += '<tr class="class-average-row"><td>班級單科平均</td>';
                         validScaleHeaders.forEach(sh => {
                             let avgVal = data.classAverages[sh];
-                            if (avgVal === undefined || avgVal === "" || avgVal === "#DIV/0!") {
-                                avgVal = "-";
-                            } else if (!isNaN(parseFloat(avgVal))) {
-                                avgVal = parseFloat(avgVal).toFixed(2);
-                            }
+                            if (avgVal === undefined || avgVal === "" || avgVal === "#DIV/0!") avgVal = "-";
+                            else if (!isNaN(parseFloat(avgVal))) avgVal = parseFloat(avgVal).toFixed(2);
                             scaleHtml += `<td>${avgVal}</td>`;
                         });
                         scaleHtml += '</tr>';
                     }
 
                     scaleHtml += '</tbody></table>';
-
                     divScoreDisplay.innerHTML = pTableHtml + scaleHtml;
                 } else {
-                    divScoreDisplay.innerHTML = `<p style="color:red;">${data.message}</p>`;
+                    divScoreDisplay.innerHTML = `<p style="color:var(--danger);">${data.message}</p>`;
                 }
             })
-            .catch(() => divScoreDisplay.innerHTML = '<p style="color:red;">查詢失敗，請檢查網路狀態。</p>');
+            .catch(() => divScoreDisplay.innerHTML = '<p style="color:var(--danger);">查詢失敗，請檢查網路狀態。</p>');
         });
 
-        // ================= 帳號密碼與驗證控制表單 =================
         document.getElementById('loginForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const submitBtn = this.querySelector('input[type="submit"]');
@@ -442,7 +407,7 @@
             const username = this.querySelectorAll('input')[0].value.trim();
             const password = this.querySelectorAll('input')[1].value.trim();
             setSubmitLoading(submitBtn, true, "登入中...");
-            
+
             fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'login', username, password }) })
             .then(res => res.json())
             .then(async data => {
@@ -460,10 +425,7 @@
                     setSubmitLoading(submitBtn, false);
                 }
             })
-            .catch(() => {
-                alert('登入連線失敗，請確認網路或 API 網址');
-                setSubmitLoading(submitBtn, false);
-            });
+            .catch(() => { alert('登入連線失敗，請確認網路或 API 網址'); setSubmitLoading(submitBtn, false); });
         });
 
         document.getElementById('changePasswordForm').addEventListener('submit', function (e) {
@@ -473,31 +435,25 @@
             const newPassword = this.querySelectorAll('input')[0].value.trim();
             const confirmPassword = this.querySelectorAll('input')[1].value.trim();
             const email = this.querySelectorAll('input')[2].value.trim();
-            const username = pendingAccountUsername;
-            
-            if (!username) return alert('登入逾時，請重新登入！');
+            if (!pendingAccountUsername) return alert('登入逾時，請重新登入！');
             if (newPassword !== confirmPassword) return alert('兩次密碼輸入不一致！');
             setSubmitLoading(submitBtn, true, "更改中...");
-            
-            fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'changePassword', username, newPassword, email }) })
+
+            fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'changePassword', username: pendingAccountUsername, newPassword, email }) })
             .then(res => res.json())
             .then(data => {
-                if (data.success) { 
-                    alert('密碼變更成功，請用新密碼重新登入！'); 
+                if (data.success) {
+                    alert('密碼變更成功，請用新密碼重新登入！');
                     pendingAccountUsername = "";
                     AuthGuard.clearSession();
                     setSubmitLoading(submitBtn, false);
-                    initSystem(); 
-                } else { 
-                    alert('修改失敗：' + data.message); 
+                    initSystem();
+                } else {
+                    alert('修改失敗：' + data.message);
                     setSubmitLoading(submitBtn, false);
                 }
             })
-            .catch((err) => {
-                console.error(err);
-                alert('修改密碼發送失敗，請確認網路狀態與 API 網址是否正確。');
-                setSubmitLoading(submitBtn, false);
-            });
+            .catch(() => { alert('修改密碼發送失敗，請確認網路狀態。'); setSubmitLoading(submitBtn, false); });
         });
 
         document.getElementById('sendEmailForm').addEventListener('submit', function (e) {
@@ -506,17 +462,14 @@
             if (submitBtn.disabled) return;
             const username = this.querySelector('input[type="text"]').value.trim();
             setSubmitLoading(submitBtn, true, "發送中...");
-            
+
             fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'forgotPassword', username }) })
             .then(res => res.json())
             .then(data => {
                 if (data.success) { alert(data.message); pendingAccountUsername = username; } else { alert(data.message); }
                 setSubmitLoading(submitBtn, false);
             })
-            .catch(() => {
-                alert('發送郵件失敗，請確認網址與網路狀態');
-                setSubmitLoading(submitBtn, false);
-            });
+            .catch(() => { alert('發送郵件失敗'); setSubmitLoading(submitBtn, false); });
         });
 
         document.getElementById('verifyCodeForm').addEventListener('submit', function (e) {
@@ -524,11 +477,10 @@
             const submitBtn = this.querySelector('input[type="submit"]');
             if (submitBtn.disabled) return;
             const code = this.querySelector('input[type="text"]').value.trim();
-            const username = pendingAccountUsername;
-            if (!username) return alert('請先輸入學號並發送驗證信！');
+            if (!pendingAccountUsername) return alert('請先輸入學號並發送驗證信！');
             setSubmitLoading(submitBtn, true, "驗證中...");
-            
-            fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'verifyCode', username, code }) })
+
+            fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'verifyCode', username: pendingAccountUsername, code }) })
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
@@ -540,15 +492,20 @@
                     setSubmitLoading(submitBtn, false);
                 }
             })
-            .catch(() => {
-                alert('驗證失敗，請確認驗證碼與網路連線');
-                setSubmitLoading(submitBtn, false);
-            });
+            .catch(() => { alert('驗證失敗'); setSubmitLoading(submitBtn, false); });
         });
 
-        document.getElementById('toForgotPassword').addEventListener('click', function (e) { e.preventDefault(); switchView(viewFindPassword); });
-        document.getElementById('backToLogin').addEventListener('click', function (e) { e.preventDefault(); switchView(viewLogin); });
-        btnLogout.addEventListener('click', function () { if (confirm('確定要登出系統嗎？')) { AuthGuard.clearSession(); pendingAccountUsername = ""; selectSubject.innerHTML = '<option value="">請選擇</option>'; divScoreDisplay.innerHTML = '<p>等待中...</p>'; initSystem(); } });
+        document.getElementById('toForgotPassword').addEventListener('click', (e) => { e.preventDefault(); switchView(viewFindPassword); });
+        document.getElementById('backToLogin').addEventListener('click', (e) => { e.preventDefault(); switchView(viewLogin); });
+        btnLogout.addEventListener('click', () => {
+            if (confirm('確定要登出系統嗎？')) {
+                AuthGuard.clearSession();
+                pendingAccountUsername = "";
+                selectSubject.innerHTML = '<option value="">請選擇</option>';
+                divScoreDisplay.innerHTML = '<p style="color:var(--text-muted);">請從上方選擇欲查詢的評量項目。</p>';
+                initSystem();
+            }
+        });
 
         initSystem();
     </script>
