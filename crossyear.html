@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>跨年倒數</title>
+</head>
+<body>
+  <h2 id="countdown">計算中...</h2>
+
+  <script>
+    const target = new Date('2027-01-01T00:00:00').getTime();
+    const el = document.getElementById('countdown');
+
+    function update() {
+      const diff = target - Date.now();
+
+      if (diff <= 0) {
+        el.textContent = '2027 新年快樂';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      el.textContent = `${days} 天 ${hours} 時 ${minutes} 分 ${seconds} 秒`;
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
