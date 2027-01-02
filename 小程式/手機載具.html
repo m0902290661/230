@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>電子發票手機條碼載具</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-sub: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #d1d5db;
+      --error: #dc2626;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .header {
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.875rem;
+      color: var(--text-sub);
+    }
+
+    /* 條碼顯示區：強制純白底與高對比黑條，確保超商掃描器順利讀取 */
+    .barcode-box {
+      background-color: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+    }
+
+    .barcode-svg {
+      width: 100%;
+      max-width: 340px;
+      height: 84px;
+      display: block;
+    }
+
+    .carrier-text {
+      margin-top: 12px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #000000;
+    }
+
+    .empty-tip {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      letter-spacing: 1px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      text-transform: uppercase;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.82rem;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #f3f4f6;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .btn-link {
+      background: none;
+      color: var(--text-sub);
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: underline;
+    }
+
+    .btn-link:hover {
+      background: none;
+      color: var(--text-main);
+    }
+
+    /* 全螢幕放大顯示模式 */
+    .fullscreen-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      z-index: 999;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .fullscreen-overlay.active {
+      display: flex;
+    }
+
+    .fullscreen-overlay .barcode-svg {
+      width: 92vw;
+      max-width: 600px;
+      height: 140px;
+    }
+
+    .fullscreen-overlay .carrier-text {
+      font-size: 2rem;
+      margin-top: 16px;
+    }
+
+    .fullscreen-hint {
+      position: fixed;
+      bottom: 24px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header class="header">
+      <h1>電子發票手機條碼</h1>
+    </header>
+
+    <section class="barcode-box" id="barcodeBox" title="點擊全螢幕顯示">
+      <svg id="barcodeSvg" class="barcode-svg" aria-label="手機載具條碼"></svg>
+      <div id="carrierDisplay" class="carrier-text"></div>
+      <div id="emptyTip" class="empty-tip">請於下方輸入您的手機條碼</div>
+    </section>
+
+    <section class="form-group">
+      <label for="carrierInput">載具條碼（格式：/ 加上 7 碼英數字或 . - +）</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="carrierInput"
+          maxlength="8"
+          placeholder="/ABC1234"
+          autocomplete="off"
+        >
+        <button type="button" id="saveBtn">儲存顯示</button>
+      </div>
+      <div id="errorMsg" class="error-msg"></div>
+    </section>
+
+    <footer class="actions">
+      <span>資料僅儲存於本機瀏覽器</span>
+      <button type="button" id="clearBtn" class="btn-link">清除條碼</button>
+    </footer>
+  </main>
+
+  <div class="fullscreen-overlay" id="fullscreenOverlay">
+    <svg id="fullscreenSvg" class="barcode-svg" aria-label="全螢幕手機載具條碼"></svg>
+    <div id="fullscreenText" class="carrier-text"></div>
+    <div class="fullscreen-hint">點擊畫面任意處返回</div>
+  </div>
+
+  <script>
+    // Code 39 編碼表（1 = 寬條/寬空白，0 = 窄條/窄空白，交錯排列：條、空、條、空、條、空、條、空、條）
+    const CODE39_MAP = {
+      '0': '000110100', '1': '100100001', '2': '001100001', '3': '101100000',
+      '4': '000110001', '5': '100110000', '6': '001110000', '7': '000100101',
+      '8': '100100100', '9': '001100100', 'A': '100001001', 'B': '001001001',
+      'C': '101001000', 'D': '000011001', 'E': '100011000', 'F': '001011000',
+      'G': '000001101', 'H': '100001100', 'I': '001001100', 'J': '000011100',
+      'K': '100000011', 'L': '001000011', 'M': '101000010', 'N': '000010011',
+      'O': '100010010', 'P': '001010010', 'Q': '000000111', 'R': '100000110',
+      'S': '001000110', 'T': '000010110', 'U': '110000001', 'V': '011000001',
+      'W': '111000000', 'X': '010010001', 'Y': '110010000', 'Z': '011010000',
+      '-': '010000101', '.': '110000100', ' ': '011000100', '$': '010101000',
+      '/': '010100010', '+': '010001010', '%': '000101010', '*': '010010100'
+    };
+
+    const STORAGE_KEY = 'tw_einvoice_carrier_code';
+    const CARRIER_REGEX = /^\/[0-9A-Z.\-+]{7}$/;
+
+    const carrierInput = document.getElementById('carrierInput');
+    const saveBtn = document.getElementById('saveBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const barcodeBox = document.getElementById('barcodeBox');
+    const barcodeSvg = document.getElementById('barcodeSvg');
+    const carrierDisplay = document.getElementById('carrierDisplay');
+    const emptyTip = document.getElementById('emptyTip');
+
+    const fullscreenOverlay = document.getElementById('fullscreenOverlay');
+    const fullscreenSvg = document.getElementById('fullscreenSvg');
+    const fullscreenText = document.getElementById('fullscreenText');
+
+    let currentCode = '';
+
+    /**
+     * 將字串繪製為 Code 39 格式的 SVG 條碼
+     */
+    function renderCode39SVG(svgElement, text) {
+      const fullText = `*${text.toUpperCase()}*`;
+      const narrow = 2;
+      const wide = 5;
+      const height = 100;
+      const quietZone = 16;
+
+      let x = quietZone;
+      let rects = '';
+
+      for (let i = 0; i < fullText.length; i++) {
+        const ch = fullText[i];
+        const pattern = CODE39_MAP[ch];
+        if (!pattern) continue;
+
+        for (let j = 0; j < pattern.length; j++) {
+          const width = pattern[j] === '1' ? wide : narrow;
+          // 偶數索引為黑條，奇數索引為白空
+          if (j % 2 === 0) {
+            rects += `<rect x="${x}" y="0" width="${width}" height="${height}" fill="#000000" />`;
+          }
+          x += width;
+        }
+        // 字元間隔窄空白
+        x += narrow;
+      }
+
+      const totalWidth = x - narrow + quietZone;
+      svgElement.setAttribute('viewBox', `0 0 ${totalWidth} ${height}`);
+      svgElement.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      svgElement.innerHTML = rects;
+    }
+
+    function updateDisplay(code) {
+      currentCode = code;
+      if (!code) {
+        barcodeSvg.style.display = 'none';
+        barcodeSvg.innerHTML = '';
+        carrierDisplay.textContent = '';
+        emptyTip.style.display = 'block';
+        return;
+      }
+
+      emptyTip.style.display = 'none';
+      barcodeSvg.style.display = 'block';
+      renderCode39SVG(barcodeSvg, code);
+      carrierDisplay.textContent = code;
+    }
+
+    function handleSave() {
+      const rawValue = carrierInput.value.trim().toUpperCase();
+      if (!CARRIER_REGEX.test(rawValue)) {
+        errorMsg.textContent = '格式錯誤：請輸入 / 開頭加上 7 碼大寫英數字或 . - +';
+        return;
+      }
+
+      errorMsg.textContent = '';
+      localStorage.setItem(STORAGE_KEY, rawValue);
+      carrierInput.value = rawValue;
+      updateDisplay(rawValue);
+    }
+
+    function handleClear() {
+      localStorage.removeItem(STORAGE_KEY);
+      carrierInput.value = '';
+      errorMsg.textContent = '';
+      updateDisplay('');
+    }
+
+    // 綁定事件
+    saveBtn.addEventListener('click', handleSave);
+    clearBtn.addEventListener('click', handleClear);
+    carrierInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        handleSave();
+      }
+    });
+
+    // 點擊條碼區域開啟全螢幕
+    barcodeBox.addEventListener('click', () => {
+      if (!currentCode) return;
+      renderCode39SVG(fullscreenSvg, currentCode);
+      fullscreenText.textContent = currentCode;
+      fullscreenOverlay.classList.add('active');
+    });
+
+    // 點擊全螢幕遮罩返回
+    fullscreenOverlay.addEventListener('click', () => {
+      fullscreenOverlay.classList.remove('active');
+    });
+
+    // 初始化讀取已儲存的載具條碼
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedCode = localStorage.getItem(STORAGE_KEY);
+      if (savedCode && CARRIER_REGEX.test(savedCode)) {
+        carrierInput.value = savedCode;
+        updateDisplay(savedCode);
+      } else {
+        updateDisplay('');
+      }
+    });
+  </script>
+</body>
+</html>
